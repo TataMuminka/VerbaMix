@@ -8,6 +8,8 @@ na nowym komputerze. Nowy agent powinien najpierw przeczytać
 - Build: **18**
 - Pakiet: `pl.verbamix.app`
 - Data przygotowania pakietu: **2026-11-19**
+- Repozytorium: Git, gałąź `main`, commit początkowy z importu 0.10.0+18;
+  remote nieustawiony (publikacja wstrzymana)
 
 ## Co jest w pakiecie
 
@@ -22,6 +24,44 @@ Obok archiwum źródłowego w katalogu pakietu znajdują się:
 Archiwum źródłowe zawiera m.in. `lib/`, `assets/`, `android/`, `test/`,
 `tools/`, `fastlane/`, `fdroiddata/`, `pubspec.yaml`, `pubspec.lock`, licencje
 i ten dokument.
+
+## Repozytorium Git
+
+Po przeniesieniu projektu zainicjalizowano repozytorium Git. Stan na dziś:
+
+- gałąź `main`, commit początkowy
+  `chore(repo): initial import of VerbaMix 0.10.0 (build 18)` — 147 plików,
+  zawartość archiwum źródłowego,
+- tożsamość autora ustawiona tylko lokalnie (`git config --local user.name`,
+  `git config --local user.email`),
+- brak remote'a; `gh` jest zainstalowany i zalogowany, ale publikacja jest
+  wstrzymana do decyzji o GitHub lub GitLab,
+- jedno odstępstwo od archiwum: `android/.gitignore` zawiera dodatkową linię
+  `/.kotlin` — build Fluttera 3.47.9 z Kotlinem 2.4.0 tworzy ten katalog, a
+  archiwum go nie obejmowało.
+
+Archiwum źródłowe zachowuje wartość jako zamrożony punkt startowy wersji
+0.10.0+18. Dalsza praca odbywa się na repozytorium; po każdym etapie commit z
+opisem w Conventional Commits. `git status` po buildzie ma być czysty — jeśli
+pojawiają się nowe artefakty, dopisz je do `.gitignore`.
+
+Gdy zapadnie decyzja o publikacji:
+
+```bash
+# GitHub (gh zalogowany, scope repo + workflow);
+# repozytorium musi być publiczne — F-Droid buduje ze źródeł
+gh repo create <konto>/VerbaMix --public --source=. --remote=origin
+git push -u origin main
+
+# GitLab
+# utworzyć publiczny projekt w interfejsie GitLab, potem:
+git remote add origin git@gitlab.com:<konto>/verbamix.git
+git push -u origin main
+```
+
+Nie zakładaj remote'a ani nie pushuj bez zgody użytkownika. Po publikacji
+uzupełnij `SourceCode`, `IssueTracker` i `WebSite` w
+`fdroiddata/pl.verbamix.app.yml` — obecne adresy są przykładowe.
 
 ## Czego nie ma w archiwum
 
@@ -125,8 +165,33 @@ Skrypt tworzy katalogi, jeśli ich nie ma. Wersja i build są odczytywane z
 - `fastlane/` i `fdroiddata/` to metadane sklepowe/F-Droid. Adresy w
   `fdroiddata/pl.verbamix.app.yml` są nadal przykładowe; F-Droid nie zostało
   zgłoszone.
-- Projekt nie ma zainicjalizowanego repozytorium Git. Po przeniesieniu warto
-  założyć repo i zrobić pierwszy commit, aby mieć historię zmian.
+- Projekt ma repozytorium Git (szczegóły w sekcji „Repozytorium Git”); remote
+  nie jest ustawiony, więc klonowanie na kolejnej maszynie wymaga wcześniejszej
+  publikacji albo ponownego przeniesienia archiwum.
+- Kolejne buildy release z różnych maszyn mają inny klucz debugowy, dlatego
+  aktualizacja „w miejscu” kończy się błędem `INSTALL_FAILED_UPDATE_INCOMPATIBLE`
+  (sprawdzone). Przed wydaniem publicznym potrzebny jest keystore release
+  trzymany poza repozytorium.
+
+## Publikacja w F-Droid
+
+Polityka włączenia do głównego repozytorium F-Droid (sekcja „Quality Control”,
+punkt 6) wymaga, aby aplikacja była aktywnie rozwijana przez co najmniej
+3 miesiące **publicznie** („in public”). Wyjątki: potwierdzeni użytkownicy,
+autor utrzymuje już inne aplikacje w F-Droid, aplikacja powstała na wydarzenie.
+
+Z tego wynika kolejność działań: najpierw publiczne repozytorium, potem
+3 miesiące widocznego rozwoju, na końcu zgłoszenie. Okres liczy się od
+publicznej historii, nie od pierwszego lokalnego commita — obecna historia
+lokalna zegara nie uruchamia.
+
+Zgłoszenie polega na merge requeście do repozytorium `fdroiddata` z plikiem
+`metadata/pl.verbamix.app.yml`. Lokalny `fdroiddata/pl.verbamix.app.yml` jest
+gotowym szablonem, ale wymaga uzupełnienia adresów.
+
+Stan: **wstrzymane** — brak remote'a Git, brak keystore release, otwarta
+decyzja GitHub kontra GitLab. Do czasu przyjęcia aplikację można udostępniać
+jako APK lub z własnego repozytorium F-Droid.
 
 ## Weryfikacja gotowego APK
 

@@ -1,0 +1,1 @@
+Leniwe ładowanie słowników, słowniki niemiecki/francuski/holenderski/portugalski i kafelki wielkości liter w jednej linii.

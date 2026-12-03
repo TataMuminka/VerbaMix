@@ -1,0 +1,1 @@
+Free-text manual passphrase builder with custom words, direct separators and capitalization, dictionary-word insertion, and conservative entropy estimates. The Words tab now has a clear “Build password” pencil action.

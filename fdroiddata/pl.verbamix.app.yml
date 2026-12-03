@@ -1,0 +1,55 @@
+# Draft F-Droid metadata for VerbaMix / Mikser Słów.
+#
+# This file is a template. The final metadata belongs in the `fdroiddata`
+# repository as `metadata/pl.verbamix.app.yml`, submitted as a merge request
+# after the source repository and tagged release exist.
+#
+# Flutter build support on the F-Droid build server may require additional
+# `srclibs`/toolchain configuration. Check the current F-Droid Flutter
+# templates before submitting.
+
+Categories:
+  - Security
+
+License: GPL-3.0-or-later
+AuthorName: VerbaMix contributors
+WebSite: https://verbamix.example
+SourceCode: https://github.com/verbamix/verbamix
+IssueTracker: https://github.com/verbamix/verbamix/issues
+Changelog: https://github.com/verbamix/verbamix/blob/main/CHANGELOG.md
+
+AutoName: VerbaMix
+
+Summary: Offline memorable password generator with mixed word dictionaries
+Description: |-
+  VerbaMix (Polish: Mikser Słów) is an offline password generator that mixes
+  words from Polish, English, Thai, Spanish, German, French, Dutch, and
+  Portuguese dictionaries into passwords that are easy to remember. Up to
+  three dictionaries can be active at once. It also includes a manual
+  word-password builder and a character-based password generator.
+
+  The release build has no INTERNET permission, no ads, no analytics, and no
+  tracking. The Polish dictionary is CC BY-SA 4.0 (core CC0); the English
+  dictionary is derived from the EFF Large Wordlist (CC BY 3.0); the Thai
+  dictionary is CC0; the Spanish, German, French, Dutch, and Portuguese
+  dictionaries are CC BY-SA 4.0. The bundled word lists are filtered for
+  common profanity. The app is licensed under GPL-3.0-or-later.
+
+RepoType: git
+Repo: https://github.com/verbamix/verbamix
+
+Builds:
+  - versionName: 0.10.0
+    versionCode: 18
+    commit: v0.10.0
+    subdir: .
+    prebuild:
+      - flutter pub get
+    build:
+      - flutter build apk --release
+    output: build/app/outputs/flutter-apk/app-release.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.10.0
+CurrentVersionCode: 18

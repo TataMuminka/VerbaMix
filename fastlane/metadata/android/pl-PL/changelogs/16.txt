@@ -1,0 +1,1 @@
+Usunięto opcję przekleństw i ich listy. Słowniki podstawowe nadal są filtrowane pod kątem wulgaryzmów.

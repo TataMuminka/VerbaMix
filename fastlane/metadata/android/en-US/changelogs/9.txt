@@ -1,0 +1,1 @@
+Stable password panel, low-entropy warning in the entropy chip, and one-line theme/case tiles.

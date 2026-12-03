@@ -1,0 +1,1 @@
+Licznik znaków, kafelki cyfr w jednej linii, diakrytyki domyślnie włączone i przyciski dialogów w jednej linii.

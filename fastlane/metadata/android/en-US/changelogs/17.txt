@@ -1,0 +1,1 @@
+Added a manual word-password builder with dictionary search, word chips, separator and case controls, plus live entropy, crack time, and character count.

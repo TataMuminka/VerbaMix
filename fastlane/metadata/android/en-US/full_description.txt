@@ -1,0 +1,17 @@
+VerbaMix is an offline, privacy-first password generator that mixes words from multiple dictionaries into passwords you can actually remember.
+
+• Eight dictionaries: Polish, English, Thai, Spanish, German, French, Dutch, and Portuguese; up to three active at once
+• Random interleaving of languages, or grouped order if you prefer
+• Digits: none, one, or one per word; position at the beginning or end
+• Lowercase, capitalized (beginning or end), or uppercase words
+• Diacritic replacement for Polish words, enabled by default and configurable in Settings
+• A large choice of separators, plus a custom separator
+• Exact grapheme count, honest entropy, and crack-time estimates
+• Separate character-password generator with configurable length and character sets
+• Manual passphrase builder: custom words, separators, and capitalization, or insert words from active dictionaries
+• Light, dark, and system themes, five color palettes, accent colors, and Material You
+• Extra dictionaries available in Settings (off by default)
+• Polish and English interface
+• No accounts, no cloud, no ads, no analytics, and no INTERNET permission in the release build
+
+VerbaMix is free software licensed under GPL-3.0-or-later. The Polish starter word list is CC0; the English list is derived from the EFF Large Wordlist (CC BY 3.0). The app is designed to be reproducible and F-Droid-friendly.

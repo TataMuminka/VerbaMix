@@ -1,0 +1,1 @@
+Restored the explicit low-entropy warning with a gentle expand/fade animation and a taller password panel.

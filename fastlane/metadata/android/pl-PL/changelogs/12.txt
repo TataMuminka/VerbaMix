@@ -1,0 +1,1 @@
+Finalne czyszczenie słowników: ścisła walidacja duplikatów, kolejności i liczników, usuwanie nazw i śmieci, poprawki pisowni oraz opcjonalne listy przekleństw dla wszystkich ośmiu słowników.

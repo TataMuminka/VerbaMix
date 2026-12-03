@@ -1,0 +1,1 @@
+Final dictionary cleanup: strict duplicate/order/count validation, name and junk removal, spelling fixes, and optional profanity lists for all eight dictionaries.

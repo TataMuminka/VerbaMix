@@ -1,0 +1,1 @@
+Ręczny builder hasła jako wolny tekst: własne słowa, separatory i wielkość liter wpisywane bezpośrednio, wstawianie słów ze słownika i ostrożny szacunek entropii. Na karcie Słowa jest wyraźna akcja „Zbuduj hasło” z ołówkiem.

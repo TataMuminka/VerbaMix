@@ -1,0 +1,1 @@
+Removed the optional profanity feature and its word lists. Base dictionaries remain filtered for common profanity.

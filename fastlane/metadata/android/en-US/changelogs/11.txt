@@ -1,0 +1,1 @@
+Cleaned all dictionaries, removed junk and names, fixed spellings, and added optional profanity lists for Thai, Spanish, German, French, Dutch, and Portuguese.

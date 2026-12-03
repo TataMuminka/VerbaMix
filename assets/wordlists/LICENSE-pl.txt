@@ -1,0 +1,31 @@
+Polish word list for VerbaMix / Mikser Słów
+============================================
+
+The file `pl.txt` contains 7,711 Polish words.
+
+It combines:
+
+1. An original 2,287-word CC0 1.0 core compiled for this project.
+2. Additional common Polish words selected from the FrequencyWords Polish
+   frequency list, which is based on OpenSubtitles2018.
+
+The combined list is distributed under the Creative Commons
+Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0):
+
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Attribution:
+
+- FrequencyWords by Hermit Dave:
+  https://github.com/hermitdave/FrequencyWords
+- OpenSubtitles2018 corpus:
+  https://opus.nlpl.eu/OpenSubtitles2018.php
+- Original CC0 core and curation for VerbaMix / Mikser Słów.
+
+The list was filtered to remove duplicates, punctuation, numbers, obvious
+proper names, hateful slurs, and the profanity words that are offered
+separately as an optional list. It contains no personal data.
+
+If you modify and redistribute `pl.txt`, you must keep the CC BY-SA 4.0
+attribution and share your modified list under the same license. The
+application code remains GPL-3.0-or-later.

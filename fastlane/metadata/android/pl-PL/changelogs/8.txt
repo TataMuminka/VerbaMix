@@ -1,0 +1,1 @@
+Kontrola jakości słowników niemieckiego, francuskiego, holenderskiego i portugalskiego: filtr nazw/miejsc i wulgaryzmów oraz walidator.

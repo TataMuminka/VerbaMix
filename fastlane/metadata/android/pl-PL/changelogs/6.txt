@@ -1,0 +1,1 @@
+Ustawienia pokazują najpierw aktywne słowniki, a nieaktywne są zwinięte w sekcji Pozostałe słowniki.

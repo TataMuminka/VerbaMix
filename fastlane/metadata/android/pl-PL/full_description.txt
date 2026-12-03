@@ -1,0 +1,17 @@
+VerbaMix / Mikser Słów to offline'owy generator haseł, który miesza słowa z wielu słowników w hasła, które naprawdę da się zapamiętać.
+
+• Osiem słowników: polski, angielski, tajski, hiszpański, niemiecki, francuski, holenderski i portugalski; do 3 aktywnych
+• Losowe przeplatanie języków albo grupowanie według języka
+• Cyfry: brak, jedna albo po jednej przy każdym słowie; na początku lub końcu
+• Małe litery, wielka litera na początku lub końcu albo WIELKIE LITERY
+• Zastępowanie polskich diakrytyków domyślnie włączone, konfigurowane w ustawieniach
+• Duży wybór separatorów i własny separator
+• Dokładna liczba grafemów, uczciwa entropia i szacowany czas złamania
+• Osobny generator haseł znakowych z konfigurowalną długością i zestawami znaków
+• Ręczny builder hasła: własne słowa, separatory i wielkość liter albo wstawianie słów ze słowników
+• Motywy jasny, ciemny i systemowy, pięć palet, akcenty i Material You
+• Dodatkowe słowniki dostępne w ustawieniach (domyślnie wyłączone)
+• Interfejs polski i angielski
+• Bez kont, chmury, reklam, analityki i bez uprawnienia INTERNET w wersji release
+
+VerbaMix jest wolnym oprogramowaniem na licencji GPL-3.0-or-later. Polski słownik startowy jest na CC0; angielski pochodzi z EFF Large Wordlist (CC BY 3.0). Aplikacja jest projektowana pod F-Droid i reproducible builds.

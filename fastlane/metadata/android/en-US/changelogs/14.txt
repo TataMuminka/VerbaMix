@@ -1,0 +1,1 @@
+Compact one-line About shortcuts and fixed dialog action buttons.

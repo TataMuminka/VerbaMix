@@ -1,0 +1,74 @@
+[
+  {
+    "code": "pl",
+    "name_key": "wordlist_pl",
+    "asset": "assets/wordlists/pl.txt",
+    "default_count": 4,
+    "strip_diacritics": true,
+    "default_enabled": true,
+    "word_count": 7711
+  },
+  {
+    "code": "en",
+    "name_key": "wordlist_en",
+    "asset": "assets/wordlists/en.txt",
+    "default_count": 2,
+    "strip_diacritics": false,
+    "default_enabled": true,
+    "word_count": 7772
+  },
+  {
+    "code": "th",
+    "name_key": "wordlist_th",
+    "asset": "assets/wordlists/th.txt",
+    "default_count": 2,
+    "strip_diacritics": false,
+    "default_enabled": false,
+    "word_count": 7774
+  },
+  {
+    "code": "es",
+    "name_key": "wordlist_es",
+    "asset": "assets/wordlists/es.txt",
+    "default_count": 2,
+    "strip_diacritics": false,
+    "default_enabled": false,
+    "word_count": 7657
+  },
+  {
+    "code": "de",
+    "name_key": "wordlist_de",
+    "asset": "assets/wordlists/de.txt",
+    "default_count": 2,
+    "strip_diacritics": false,
+    "default_enabled": false,
+    "word_count": 7620
+  },
+  {
+    "code": "fr",
+    "name_key": "wordlist_fr",
+    "asset": "assets/wordlists/fr.txt",
+    "default_count": 2,
+    "strip_diacritics": false,
+    "default_enabled": false,
+    "word_count": 7641
+  },
+  {
+    "code": "nl",
+    "name_key": "wordlist_nl",
+    "asset": "assets/wordlists/nl.txt",
+    "default_count": 2,
+    "strip_diacritics": false,
+    "default_enabled": false,
+    "word_count": 7670
+  },
+  {
+    "code": "pt",
+    "name_key": "wordlist_pt",
+    "asset": "assets/wordlists/pt.txt",
+    "default_count": 2,
+    "strip_diacritics": false,
+    "default_enabled": false,
+    "word_count": 7675
+  }
+]

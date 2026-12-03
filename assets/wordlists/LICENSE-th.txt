@@ -1,0 +1,21 @@
+Thai word list for VerbaMix / Mikser Słów
+==========================================
+
+The file `th.txt` contains 7,774 Thai words selected from the Thai word
+frequency list distributed with PyThaiNLP (`tnc_freq.txt`, based on the Thai
+National Corpus), with filtering for Thai script, length, stop words, sensitive
+terms, and obvious names.
+
+PyThaiNLP corpora and word lists are released under the Creative Commons CC0
+1.0 Universal public domain dedication:
+
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Attribution:
+
+- PyThaiNLP: https://github.com/PyThaiNLP/pythainlp
+- Thai National Corpus (TNC): https://www.arts.chula.ac.th/~ling/TNC/
+- Curation and filtering for VerbaMix / Mikser Słów.
+
+The list contains no personal data. It is a starter list and can be replaced
+with a larger or more carefully curated Thai dictionary.

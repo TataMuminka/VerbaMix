@@ -1,0 +1,19 @@
+German word list for VerbaMix / Mikser Słów
+=====================================================
+
+The file `de.txt` contains 7,620 German words selected from the
+FrequencyWords German frequency list, which is based on OpenSubtitles2018.
+The list was filtered for script, length, stop words, obvious names, common
+profanity, and English-only tokens.
+
+Source content license: Creative Commons Attribution-ShareAlike 4.0
+International (CC BY-SA 4.0).
+
+Attribution:
+- FrequencyWords by Hermit Dave: https://github.com/hermitdave/FrequencyWords
+- OpenSubtitles2018: https://opus.nlpl.eu/OpenSubtitles2018.php
+- Curation and filtering for VerbaMix / Mikser Słów.
+
+If you modify and redistribute `de.txt`, keep the CC BY-SA 4.0 attribution
+and share the modified list under the same license. The application code
+remains GPL-3.0-or-later.

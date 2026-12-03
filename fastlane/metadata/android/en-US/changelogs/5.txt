@@ -1,0 +1,1 @@
+Removed the digit-count chip from the password panel; character count remains.

@@ -1,0 +1,1 @@
+Wyczyszczono wszystkie słowniki, usunięto śmieci i nazwy, poprawiono pisownię oraz dodano opcjonalne listy przekleństw dla tajskiego, hiszpańskiego, niemieckiego, francuskiego, niderlandzkiego i portugalskiego.

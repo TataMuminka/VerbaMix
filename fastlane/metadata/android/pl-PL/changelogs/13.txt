@@ -1,0 +1,1 @@
+Czyszczenie słowników i opcjonalne listy przekleństw dla wszystkich ośmiu słowników oraz poprawka ukrytych przycisków dialogów.

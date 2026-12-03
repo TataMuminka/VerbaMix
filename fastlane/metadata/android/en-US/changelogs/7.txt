@@ -1,0 +1,1 @@
+Lazy dictionary loading, German/French/Dutch/Portuguese dictionaries, and one-line case tiles.

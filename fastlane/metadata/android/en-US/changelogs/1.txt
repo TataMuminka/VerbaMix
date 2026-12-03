@@ -1,0 +1,1 @@
+First development release: word-password mixer with Polish/English dictionaries, character passwords, themes, Material You, and Polish/English UI.

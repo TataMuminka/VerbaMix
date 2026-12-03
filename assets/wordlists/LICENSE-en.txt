@@ -1,0 +1,17 @@
+English word list for VerbaMix / Mikser Słów
+=============================================
+
+The file `en.txt` is derived from the EFF Large Wordlist for passphrases:
+
+https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt
+
+The EFF wordlists are published under the Creative Commons Attribution
+3.0 United States license (CC BY 3.0 US):
+
+https://creativecommons.org/licenses/by/3.0/us/
+
+Attribution: "EFF Large Wordlist" by the Electronic Frontier Foundation,
+available at https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases
+
+The dice numbers were removed and the word list was de-duplicated for use
+as a bundled application asset. No other changes were made.

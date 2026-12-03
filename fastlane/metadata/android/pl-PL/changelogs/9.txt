@@ -1,0 +1,1 @@
+Stabilny panel hasła, ostrzeżenie o niskiej entropii w chipie entropii oraz kafelki motywu i wielkości liter w jednej linii.

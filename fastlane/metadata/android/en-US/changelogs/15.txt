@@ -1,0 +1,1 @@
+Exact grapheme-cluster character count, including combining marks, flags, and joined emoji.

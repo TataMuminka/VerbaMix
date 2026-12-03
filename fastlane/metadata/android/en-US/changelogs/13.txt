@@ -1,0 +1,1 @@
+Dictionary cleanup and optional profanity lists for all eight dictionaries, plus a fix for dialog action buttons hidden by the full-width button theme.

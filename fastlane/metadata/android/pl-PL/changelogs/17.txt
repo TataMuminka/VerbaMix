@@ -1,0 +1,1 @@
+Dodano ręczny builder haseł słownych z wyszukiwaniem słowników, wyborem słów, separatora i wielkości liter oraz podglądem entropii, czasu złamania i liczby znaków.

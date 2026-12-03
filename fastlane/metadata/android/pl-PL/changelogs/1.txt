@@ -1,0 +1,1 @@
+Pierwsze wydanie rozwojowe: mikser haseł słownych ze słownikami PL/EN, hasła znakowe, motywy, Material You i interfejs PL/EN.

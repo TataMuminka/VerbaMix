@@ -1,0 +1,127 @@
+# Changelog
+
+## 0.10.0 — development release
+
+- Reworked the manual builder into a free-text passphrase editor: type custom
+  words, separators, and capitalization directly. Dictionary words can still be
+  inserted from search.
+- Added a prominent “Zbuduj hasło” action with a pencil icon on the Words tab.
+- The About card now uses only the language-appropriate app name: “Mikser Słów”
+  in Polish and “VerbaMix” in English.
+- Manual entropy is a conservative estimate based on dictionary words, custom
+  word space, and character entropy.
+
+## 0.9.0 — development release
+
+- Added a manual passphrase builder. Tap the pencil action “Zbuduj hasło” on
+  the Words tab, type your own words, separators, and capitalization, or insert
+  dictionary words. Entropy, crack time, and grapheme count update live.
+- The builder accepts custom words; dictionary search ranks exact matches
+  first, then prefixes, then substrings, and folds diacritics.
+
+## 0.8.0 — development release
+
+- Removed the optional profanity feature, its settings toggle, dialog, state,
+  and bundled `*_profanity.txt` assets.
+- Kept the base dictionaries filtered against the internal blocklist; the
+  blocklist is only used by tooling and is not bundled into the app.
+- Simplified dictionary metadata and removed profanity fields from
+  `index.json`.
+
+## 0.7.2 — development release
+
+- The character counter now counts exact extended grapheme clusters instead of
+  Unicode code points, including combining marks, flags, and joined emoji.
+- Declared `characters` 1.4.1 as a direct dependency; it was already transitive
+  through Flutter. License: BSD-3-Clause.
+
+## 0.7.1 — development release
+
+- Fixed dialog action buttons disappearing because the full-width button theme
+  forced an infinite minimum width. Screen actions keep their full width.
+- Replaced the large About shortcuts with compact one-line text actions.
+
+## 0.7.0 — development release
+
+- Cleaned all eight dictionaries: removed subtitle artifacts, foreign filler,
+  names/places, typos, and replaced spellings.
+- Added optional profanity lists for Thai, Spanish, German, French, Dutch, and
+  Portuguese; the lists exclude hateful slurs.
+- Extended the word-list validator with sorting, declared-count, cleanup,
+  name/place, profanity, and base/profanity-overlap checks.
+- Updated dictionary sizes in metadata, documentation, and licenses.
+
+## 0.6.1 — development release
+
+- Restored the explicit low-entropy warning banner.
+- The warning now expands and fades in gently, and the password panel reserves more height.
+
+## 0.6.0 — development release
+
+- Stable password-panel height and low-entropy warning moved into the entropy chip.
+- Theme-mode tiles kept on one line.
+- Case-mode tiles kept on one line on narrow screens.
+
+## 0.5.1 — development release
+
+- Added name/place and profanity filtering to the German, French, Dutch, and Portuguese word lists.
+- Extended the word-list validator with those quality checks.
+
+## 0.5.0 — development release
+
+- Lazy loading: only active dictionaries are loaded at startup; inactive dictionaries load on first enable.
+- German, French, Dutch, and Portuguese dictionaries (7,776 words each).
+- Case-mode tiles kept on one line, including on narrow devices.
+
+## 0.4.2 — development release
+
+- Settings shows only active dictionaries; inactive dictionaries are collapsed under “Other dictionaries”.
+
+## 0.4.1 — development release
+
+- Removed the digit-count chip from the password panel; only character count remains.
+
+## 0.4.0 — development release
+
+- Password panel now shows character count.
+- Digit-mode tiles are kept on one line in the generator and settings.
+- Diacritics replacement is enabled by default and is configured only in Settings.
+- Dialog actions (Cancel/Save, Cancel/Enable) are kept on one line.
+- Password statistics helper and widget tests.
+
+## 0.3.0 — development release
+
+- Spanish dictionary (7,776 words), disabled by default.
+- Four bundled dictionaries; up to three active at once.
+- Spanish language label and licensing.
+
+## 0.2.0 — development release
+
+- Thai dictionary (7,776 words), disabled by default.
+- Maximum of three active dictionaries, configurable in Settings.
+- Collapsible separator picker.
+- Capital letter position: beginning or end of each word.
+- Digit position: beginning or end of the password or each word.
+- Polish/English localization fixes for dictionary names.
+- Noto Sans Thai fallback font.
+
+## 0.1.0 — development release
+
+- Initial Flutter/Android skeleton.
+- Word-password generator with Polish and English dictionaries.
+- Polish dictionary expanded to 7,776 words (CC BY-SA 4.0 extended list).
+- Optional Polish/English profanity word lists, disabled by default.
+- Thai dictionary (7,776 words), disabled by default, with Noto Sans Thai fallback.
+- Maximum of three active dictionaries, configured in Settings.
+- Collapsible separator picker.
+- Capital letter position (beginning or end of each word).
+- Digit position (beginning or end of the password or each word).
+- Configurable language mix, random interleaving, digits, case, diacritics,
+  separators, and custom separators.
+- Character-password generator.
+- Three-screen shell: words, characters, settings.
+- Light/dark/system themes, five palettes, accents, and Material You.
+- Polish and English localizations.
+- F-Droid-oriented project setup: no internet permission in release, GPL
+  license, fastlane metadata, draft F-Droid metadata, privacy and license docs.
+- Unit tests for generators and entropy.

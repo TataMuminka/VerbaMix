@@ -89,10 +89,6 @@ APK and writes it to `~/Pobrane/VerbaMix-<version>-build<build>-universal.apk`.
 The output directories can be overridden with `VERBAMIX_OUT` and
 `VERBAMIX_ARCHIVE`.
 
-For moving the project to another machine, see
-[PRZENIESIENIE.md](PRZENIESIENIE.md). A new agent should start with
-[DLA_AGENTA.md](DLA_AGENTA.md).
-
 For F-Droid, the build must be produced from a tagged public source tree. The
 draft metadata is in [`fdroiddata/pl.verbamix.app.yml`](fdroiddata/pl.verbamix.app.yml).
 The final metadata belongs in the `fdroiddata` repository as

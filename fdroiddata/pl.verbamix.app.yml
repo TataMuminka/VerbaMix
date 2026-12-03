@@ -13,10 +13,10 @@ Categories:
 
 License: GPL-3.0-or-later
 AuthorName: VerbaMix contributors
-WebSite: https://verbamix.example
-SourceCode: https://github.com/verbamix/verbamix
-IssueTracker: https://github.com/verbamix/verbamix/issues
-Changelog: https://github.com/verbamix/verbamix/blob/main/CHANGELOG.md
+WebSite: https://github.com/TataMuminka/VerbaMix
+SourceCode: https://github.com/TataMuminka/VerbaMix
+IssueTracker: https://github.com/TataMuminka/VerbaMix/issues
+Changelog: https://github.com/TataMuminka/VerbaMix/blob/main/CHANGELOG.md
 
 AutoName: VerbaMix
 
@@ -36,7 +36,7 @@ Description: |-
   common profanity. The app is licensed under GPL-3.0-or-later.
 
 RepoType: git
-Repo: https://github.com/verbamix/verbamix
+Repo: https://github.com/TataMuminka/VerbaMix
 
 Builds:
   - versionName: 0.10.0

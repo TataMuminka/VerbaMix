@@ -1,0 +1,1 @@
+Skrypt pakujący sprawdza teraz wydanie przed publikacją: odrzuca APK z uprawnieniem INTERNET, odmawia przy podpisie debugowym (bez świadomej zgody) i nie nadpisuje po cichu istniejącego builda. CI dodatkowo pilnuje formatowania i ma akcje przypięte do konkretnych commitów.

@@ -1,0 +1,1 @@
+Release builds are now checked before they are published: the packaging script refuses an APK that requests the INTERNET permission, rejects a debug signature unless explicitly allowed, and will not silently overwrite an existing build. CI now also checks formatting and pins its actions to fixed commits.

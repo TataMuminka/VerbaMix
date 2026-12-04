@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.3 — development release
+
+- `tools/release_apk.sh` verifies the artifact before publishing: it refuses an
+  APK that requests the `INTERNET` permission, rejects a debug signature
+  unless `VERBAMIX_ALLOW_DEBUG_SIGNING=1` is set, and no longer overwrites an
+  existing build of the same version without `VERBAMIX_FORCE=1`.
+- The build info file now records the permissions and the signing certificate.
+- CI enforces `dart format` and pins its actions to fixed commits.
+- Removed unused theme and entropy code; cards now provide a `Material`
+  ancestor, so list tiles inside them get ripples again.
+
 ## 0.10.2 — development release
 
 - The language setting has a "System" option, so a manual choice can be

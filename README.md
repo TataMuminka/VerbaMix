@@ -11,9 +11,9 @@ visual identity of any existing password generator.
 
 ## Status
 
-Early development (`0.10.0`). The core generator, the three main screens, the
-theme system, Polish/English UI, and the F-Droid-oriented project skeleton are
-in place.
+Early development (`0.10.x`). The core generator, the three main tabs, the
+manual passphrase editor, the theme system, Polish/English UI, and the
+F-Droid-oriented project skeleton are in place.
 
 - Android package: `pl.verbamix.app`
 - License: `GPL-3.0-or-later`

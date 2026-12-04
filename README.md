@@ -89,6 +89,28 @@ APK and writes it to `~/Pobrane/VerbaMix-<version>-build<build>-universal.apk`.
 The output directories can be overridden with `VERBAMIX_OUT` and
 `VERBAMIX_ARCHIVE`.
 
+### Release signing
+
+Without signing setup, a release build is signed with the Android debug key
+and Gradle prints a warning saying so. That is fine for local testing, but the
+packaging script refuses such an APK unless `VERBAMIX_ALLOW_DEBUG_SIGNING=1`
+is set, because a debug key cannot be used for updates anyone can install.
+
+To sign a real release, create a keystore outside the repository and describe
+it in `android/key.properties`:
+
+```properties
+storeFile=/absolute/path/to/verbamix-release.jks
+storePassword=<store password>
+keyAlias=verbamix
+keyPassword=<key password>
+```
+
+`android/key.properties` and any `*.jks`/`*.keystore` file are ignored by git.
+Keep the keystore backed up: losing it means no existing installation can be
+updated any more. F-Droid builds and signs the app with its own key, so the
+keystore matters only for our own APK channel.
+
 For F-Droid, the build must be produced from a tagged public source tree. The
 draft metadata is in [`fdroiddata/pl.verbamix.app.yml`](fdroiddata/pl.verbamix.app.yml).
 The final metadata belongs in the `fdroiddata` repository as

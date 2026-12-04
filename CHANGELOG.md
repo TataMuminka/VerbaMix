@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.1 — development release
+
+- The interface no longer starts in Polish on every device. Without a saved
+  choice the app follows the system language: Polish when the device asks for
+  Polish, English for every other language, including unsupported ones.
+- Picking a language in Settings still wins over the system language.
+- “Restore defaults” now returns to following the system language instead of
+  forcing Polish.
+
 ## 0.10.0 — development release
 
 - Reworked the manual builder into a free-text passphrase editor: type custom

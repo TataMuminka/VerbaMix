@@ -411,7 +411,7 @@ class SettingsScreen extends StatelessWidget {
                   onPressed: () async {
                     await app.resetDefaults();
                     if (!context.mounted) return;
-                    await context.setLocale(const Locale('pl'));
+                    await context.setLocale(app.locale);
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(

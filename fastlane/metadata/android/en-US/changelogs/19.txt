@@ -1,0 +1,1 @@
+The app now starts in English on devices whose language is not supported, and switches to Polish only when the system language is Polish. Choosing a language in Settings still overrides the system language, and "Restore defaults" goes back to following the system.

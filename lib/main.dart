@@ -17,9 +17,9 @@ Future<void> main() async {
 
   runApp(
     EasyLocalization(
-      supportedLocales: const [Locale('pl'), Locale('en')],
+      supportedLocales: AppState.supportedLocales,
       path: 'assets/translations',
-      fallbackLocale: const Locale('pl'),
+      fallbackLocale: AppState.fallbackLocale,
       startLocale: appState.locale,
       child: VerbaMixApp(appState: appState),
     ),

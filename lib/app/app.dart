@@ -36,8 +36,7 @@ class VerbaMixApp extends StatelessWidget {
             themeMode: appState.themeMode,
             locale: appState.locale,
             supportedLocales:
-                localization?.supportedLocales ??
-                const [Locale('pl'), Locale('en')],
+                localization?.supportedLocales ?? AppState.supportedLocales,
             localizationsDelegates: localization?.delegates ?? const [],
             home: const HomeShell(),
           );

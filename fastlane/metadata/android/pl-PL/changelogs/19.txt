@@ -1,0 +1,1 @@
+Aplikacja startuje teraz po angielsku na urządzeniach z nieobsługiwanym językiem, a na polski przełącza się tylko wtedy, gdy system jest polski. Wybór języka w Ustawieniach nadal ma pierwszeństwo, a „Przywróć domyślne” wraca do języka systemu.

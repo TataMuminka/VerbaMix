@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +14,7 @@ import 'theme.dart';
 class AppConstants {
   AppConstants._();
 
-  static const appVersion = '0.10.0';
+  static const appVersion = '0.10.1';
   static const packageId = 'pl.verbamix.app';
   static const sourceUrl = 'https://github.com/verbamix/verbamix';
 }
@@ -57,10 +58,37 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   static const minCharacterLength = 8;
   static const maxCharacterLength = 64;
 
+  /// Locale the app falls back to when the device language is not supported.
+  static const fallbackLocale = Locale('en');
+
+  /// Translation languages shipped with the app, fallback first.
+  static const supportedLocales = [Locale('en'), Locale('pl')];
+
+  /// Picks the UI language when the user has not chosen one: the first
+  /// supported language from [deviceLocales], otherwise English.
+  static Locale resolveLocale(List<Locale> deviceLocales) {
+    for (final deviceLocale in deviceLocales) {
+      final code = deviceLocale.languageCode.toLowerCase();
+      if (code == 'pl' || code == 'en') return Locale(code);
+    }
+    return fallbackLocale;
+  }
+
+  /// Device language as resolved by [resolveLocale].
+  static Locale systemLocale() =>
+      resolveLocale(PlatformDispatcher.instance.locales);
+
+  /// Locale stored from an explicit choice in Settings, or the device language.
+  static Locale initialLocale(String? stored) {
+    final code = stored?.toLowerCase();
+    if (code == 'pl' || code == 'en') return Locale(code!);
+    return systemLocale();
+  }
+
   ThemeMode themeMode = ThemeMode.system;
   String themeKey = defaultThemeKey;
   String accentKey = defaultAccentKey;
-  Locale locale = const Locale('pl');
+  Locale locale = fallbackLocale;
 
   bool materialYouSupported = false;
   bool materialYouEnabled = false;
@@ -221,7 +249,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     accentKey = AppAccents.byKey(
       _prefs.getString(_accentKeyKey) ?? defaultAccentKey,
     ).key;
-    locale = Locale(_prefs.getString(_localeKey) ?? 'pl');
+    locale = initialLocale(_prefs.getString(_localeKey));
 
     _counts.clear();
     for (final dictionary in dictionaries) {
@@ -537,7 +565,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     themeMode = ThemeMode.system;
     themeKey = defaultThemeKey;
     accentKey = defaultAccentKey;
-    locale = const Locale('pl');
+    locale = systemLocale();
     materialYouEnabled = false;
     enabledDictionaryCodes
       ..clear()
@@ -578,7 +606,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     await _prefs.setString(_themeModeKey, 'system');
     await _prefs.setString(_themeKeyKey, themeKey);
     await _prefs.setString(_accentKeyKey, accentKey);
-    await _prefs.setString(_localeKey, locale.languageCode);
+    await _prefs.remove(_localeKey);
     await _prefs.setBool(_materialYouKey, false);
     await _prefs.setStringList(
       _enabledDictionariesKey,

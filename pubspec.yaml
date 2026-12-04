@@ -1,7 +1,7 @@
 name: verbamix
 description: "VerbaMix / Mikser Słów — an offline, multi-dictionary memorable password generator."
 publish_to: 'none'
-version: 0.10.0+18
+version: 0.10.1+19
 
 environment:
   sdk: ^3.13.7

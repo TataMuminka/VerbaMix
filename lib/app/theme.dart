@@ -2,22 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:material_color_utilities/material_color_utilities.dart' as mcu;
 
-class AppColors {
-  AppColors._();
-
-  static const primary = Color(0xFF0049CC);
-  static const primaryLight = Color(0xFF6B8AFD);
-  static const accent = Color(0xFFFFB74D);
-  static const success = Color(0xFF4ADE80);
-  static const warning = Color(0xFFFF9F43);
-  static const danger = Color(0xFFFF6B6B);
-  static const darkBackground = Color(0xFF070B14);
-  static const darkSurface = Color(0xFF101827);
-  static const darkSurfaceHigh = Color(0xFF182235);
-  static const lightBackground = Color(0xFFF5F7FB);
-  static const lightSurface = Color(0xFFFFFFFF);
-}
-
 /// The five tonal palettes Android derives from the wallpaper on Android 12+.
 /// Each palette contains the 13 tones exposed by `android.R.color.system_*`
 /// (100, 90, ... 10, 5, 1, 0), matching the palette that the system uses for
@@ -280,31 +264,19 @@ class AppThemes {
 
   static AppThemeOption byKey(String? key) =>
       all.firstWhere((option) => option.key == key, orElse: () => lucentOrng);
-
-  static String legacyAccentKey(String accent) => switch (accent) {
-    'teal' => ayu.key,
-    'violet' => rosePine.key,
-    'orange' => lucentOrng.key,
-    'pink' => rosePine.key,
-    _ => lucentOrng.key,
-  };
 }
 
-/// A user-selectable accent used by the dashboard CTA and the fasting ring.
+/// A user-selectable accent shown in Settings.
 class AppAccent {
   const AppAccent({
     required this.key,
     required this.nameKey,
     required this.color,
-    required this.colors,
-    this.stops = const [0, 0.35, 0.62, 1],
   });
 
   final String key;
   final String nameKey;
   final Color color;
-  final List<Color> colors;
-  final List<double> stops;
 
   Color get onColor =>
       color.computeLuminance() > 0.55 ? Colors.black : Colors.white;
@@ -317,56 +289,26 @@ class AppAccents {
     key: 'amber',
     nameKey: 'accent_amber',
     color: Color(0xFFF59E0B),
-    colors: [
-      Color(0xFFFFC107),
-      Color(0xFFFF9800),
-      Color(0xFFFF7043),
-      Color(0xFFE91E63),
-    ],
   );
   static const teal = AppAccent(
     key: 'teal',
     nameKey: 'accent_teal',
     color: Color(0xFF0F9D9D),
-    colors: [
-      Color(0xFF26C6DA),
-      Color(0xFF00ACC1),
-      Color(0xFF00897B),
-      Color(0xFF43A047),
-    ],
   );
   static const blue = AppAccent(
     key: 'blue',
     nameKey: 'accent_blue',
     color: Color(0xFF4F7CF7),
-    colors: [
-      Color(0xFF64B5F6),
-      Color(0xFF2196F3),
-      Color(0xFF3F51B5),
-      Color(0xFF7E57C2),
-    ],
   );
   static const rose = AppAccent(
     key: 'rose',
     nameKey: 'accent_rose',
     color: Color(0xFFD84A8A),
-    colors: [
-      Color(0xFFF48FB1),
-      Color(0xFFEC407A),
-      Color(0xFFAB47BC),
-      Color(0xFF7E57C2),
-    ],
   );
   static const green = AppAccent(
     key: 'green',
     nameKey: 'accent_green',
     color: Color(0xFF3E9B5F),
-    colors: [
-      Color(0xFFAED581),
-      Color(0xFF66BB6A),
-      Color(0xFF26A69A),
-      Color(0xFF00897B),
-    ],
   );
 
   static const all = <AppAccent>[amber, teal, blue, rose, green];

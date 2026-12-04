@@ -1,16 +1,11 @@
 import 'dart:math';
 
 class CrackTimeEstimate {
-  const CrackTimeEstimate({
-    required this.unit,
-    required this.value,
-    required this.huge,
-  });
+  const CrackTimeEstimate({required this.unit, required this.value});
 
   /// One of: seconds, minutes, hours, days, years.
   final String unit;
   final double value;
-  final bool huge;
 }
 
 /// A deliberately simple, transparent estimate: 2^bits trials at the given
@@ -26,27 +21,19 @@ CrackTimeEstimate estimateCrackTime(
   const year = 365.2425 * day;
 
   if (seconds < 1) {
-    return CrackTimeEstimate(unit: 'seconds', value: seconds, huge: false);
+    return CrackTimeEstimate(unit: 'seconds', value: seconds);
   }
   if (seconds < minute) {
-    return CrackTimeEstimate(unit: 'seconds', value: seconds, huge: false);
+    return CrackTimeEstimate(unit: 'seconds', value: seconds);
   }
   if (seconds < hour) {
-    return CrackTimeEstimate(
-      unit: 'minutes',
-      value: seconds / minute,
-      huge: false,
-    );
+    return CrackTimeEstimate(unit: 'minutes', value: seconds / minute);
   }
   if (seconds < day) {
-    return CrackTimeEstimate(unit: 'hours', value: seconds / hour, huge: false);
+    return CrackTimeEstimate(unit: 'hours', value: seconds / hour);
   }
   if (seconds < year) {
-    return CrackTimeEstimate(unit: 'days', value: seconds / day, huge: false);
+    return CrackTimeEstimate(unit: 'days', value: seconds / day);
   }
-  return CrackTimeEstimate(
-    unit: 'years',
-    value: seconds / year,
-    huge: seconds / year >= 1e15,
-  );
+  return CrackTimeEstimate(unit: 'years', value: seconds / year);
 }

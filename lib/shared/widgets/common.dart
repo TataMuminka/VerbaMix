@@ -9,34 +9,28 @@ class AppCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
-    this.onTap,
     this.color,
     this.border,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
-  final VoidCallback? onTap;
   final Color? color;
   final Border? border;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final card = Container(
+    return Container(
       padding: padding,
       decoration: BoxDecoration(
         color: color ?? theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
         border: border,
       ),
-      child: child,
-    );
-    if (onTap == null) return card;
-    return InkWell(
-      borderRadius: BorderRadius.circular(20),
-      onTap: onTap,
-      child: card,
+      // Ink widgets need a Material ancestor; without it the framework drops
+      // ripples and warns that the card background hides them.
+      child: Material(type: MaterialType.transparency, child: child),
     );
   }
 }

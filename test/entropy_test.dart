@@ -14,9 +14,9 @@ void main() {
     expect(result.value, greaterThan(0));
   });
 
-  test('high entropy is flagged as huge', () {
+  test('high entropy is measured in years and is astronomically large', () {
     final result = estimateCrackTime(120);
     expect(result.unit, 'years');
-    expect(result.huge, isTrue);
+    expect(result.value, greaterThan(1e15));
   });
 }

@@ -6,6 +6,7 @@ import 'package:verbamix/shared/widgets/compact_action_button.dart';
 import 'package:verbamix/shared/widgets/compact_choice_row.dart';
 import 'package:verbamix/shared/utils/password_generator.dart';
 import 'package:verbamix/shared/widgets/dialog_actions.dart';
+import 'package:verbamix/shared/widgets/common.dart';
 import 'package:verbamix/shared/widgets/low_entropy_warning.dart';
 
 void main() {
@@ -168,6 +169,27 @@ void main() {
     final size = tester.getSize(find.byType(CompactActionButton));
     expect(size.height, lessThan(40));
     expect(size.width, lessThan(200));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('AppCard gives list tiles a Material ancestor', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AppCard(
+            // onTap makes ListTile validate its background: without a Material
+            // ancestor the framework reports that ripples would be invisible.
+            child: ListTile(
+              title: const Text('Polski'),
+              onTap: () {},
+              trailing: Switch(value: true, onChanged: (_) {}),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Polski'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -1,0 +1,1 @@
+W ustawieniach języka jest teraz opcja „Systemowy”, więc ręczny wybór można cofnąć bez resetowania reszty ustawień. Przy wybranej opcji „Systemowy” interfejs reaguje też na zmianę języka systemu bez restartu.

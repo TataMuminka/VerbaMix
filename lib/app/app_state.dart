@@ -14,7 +14,7 @@ import 'theme.dart';
 class AppConstants {
   AppConstants._();
 
-  static const appVersion = '0.10.1';
+  static const appVersion = '0.10.2';
   static const packageId = 'pl.verbamix.app';
   static const sourceUrl = 'https://github.com/TataMuminka/VerbaMix';
 }
@@ -78,17 +78,22 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   static Locale systemLocale() =>
       resolveLocale(PlatformDispatcher.instance.locales);
 
-  /// Locale stored from an explicit choice in Settings, or the device language.
-  static Locale initialLocale(String? stored) {
+  /// Locale stored from an explicit choice in Settings, or null when the app
+  /// follows the device language.
+  static Locale? storedLocale(String? stored) {
     final code = stored?.toLowerCase();
     if (code == 'pl' || code == 'en') return Locale(code!);
-    return systemLocale();
+    return null;
   }
 
   ThemeMode themeMode = ThemeMode.system;
   String themeKey = defaultThemeKey;
   String accentKey = defaultAccentKey;
   Locale locale = fallbackLocale;
+
+  /// True while the UI follows the device language instead of an explicit
+  /// choice made in Settings.
+  bool followsSystemLocale = true;
 
   bool materialYouSupported = false;
   bool materialYouEnabled = false;
@@ -249,7 +254,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     accentKey = AppAccents.byKey(
       _prefs.getString(_accentKeyKey) ?? defaultAccentKey,
     ).key;
-    locale = initialLocale(_prefs.getString(_localeKey));
+    final stored = storedLocale(_prefs.getString(_localeKey));
+    followsSystemLocale = stored == null;
+    locale = stored ?? systemLocale();
 
     _counts.clear();
     for (final dictionary in dictionaries) {
@@ -423,7 +430,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> setLocale(Locale value) async {
     locale = value;
+    followsSystemLocale = false;
     await _prefs.setString(_localeKey, value.languageCode);
+    notifyListeners();
+  }
+
+  /// Drops the explicit choice and follows the device language again.
+  Future<void> followSystemLocale() async {
+    locale = systemLocale();
+    followsSystemLocale = true;
+    await _prefs.remove(_localeKey);
     notifyListeners();
   }
 
@@ -566,6 +582,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     themeKey = defaultThemeKey;
     accentKey = defaultAccentKey;
     locale = systemLocale();
+    followsSystemLocale = true;
     materialYouEnabled = false;
     enabledDictionaryCodes
       ..clear()
@@ -654,6 +671,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed && materialYouEnabled) {
       unawaited(refreshMaterialYou());
     }
+  }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) {
+    if (!followsSystemLocale) return;
+    final next = resolveLocale(locales ?? PlatformDispatcher.instance.locales);
+    if (next == locale) return;
+    locale = next;
+    notifyListeners();
   }
 
   @override

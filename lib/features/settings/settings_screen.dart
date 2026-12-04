@@ -14,6 +14,9 @@ import 'dictionary_groups.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
+  /// Picker value meaning "follow the device language".
+  static const _systemLocaleOption = 'system';
+
   @override
   Widget build(BuildContext context) {
     final app = AppStateScope.of(context);
@@ -208,9 +211,15 @@ class SettingsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               ChoiceWrap<String>(
-                selected: app.locale.languageCode,
+                selected: app.followsSystemLocale
+                    ? _systemLocaleOption
+                    : app.locale.languageCode,
                 onSelected: (code) => _setLocale(context, app, code),
                 options: [
+                  ChoiceOption(
+                    value: _systemLocaleOption,
+                    label: 'theme_system'.tr(),
+                  ),
                   ChoiceOption(value: 'pl', label: 'wordlist_pl'.tr()),
                   ChoiceOption(value: 'en', label: 'wordlist_en'.tr()),
                 ],
@@ -511,9 +520,13 @@ class SettingsScreen extends StatelessWidget {
     AppState app,
     String code,
   ) async {
-    await app.setLocale(Locale(code));
+    if (code == _systemLocaleOption) {
+      await app.followSystemLocale();
+    } else {
+      await app.setLocale(Locale(code));
+    }
     if (!context.mounted) return;
-    await context.setLocale(Locale(code));
+    await context.setLocale(app.locale);
   }
 
   Future<void> _setDictionaryEnabled(

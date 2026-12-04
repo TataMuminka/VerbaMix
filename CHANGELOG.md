@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.2 — development release
+
+- The language setting has a "System" option, so a manual choice can be
+  reverted without resetting the rest of the app.
+- With "System" selected, the interface also follows a language change made in
+  the system settings while the app is running.
+
 ## 0.10.1 — development release
 
 - The interface no longer starts in Polish on every device. Without a saved

@@ -1,0 +1,1 @@
+Language settings now offer a "System" option, so an explicit choice can be undone without resetting the rest of the app. While "System" is selected the interface also follows a language change without a restart.

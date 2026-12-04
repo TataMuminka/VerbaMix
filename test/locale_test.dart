@@ -44,19 +44,24 @@ void main() {
     });
   });
 
-  group('AppState.initialLocale', () {
-    test('uses the language stored from Settings', () {
-      expect(AppState.initialLocale('pl'), const Locale('pl'));
-      expect(AppState.initialLocale('en'), const Locale('en'));
+  group('AppState.storedLocale', () {
+    test('returns the language saved from Settings', () {
+      expect(AppState.storedLocale('pl'), const Locale('pl'));
+      expect(AppState.storedLocale('en'), const Locale('en'));
     });
 
-    test('ignores an unsupported stored value', () {
-      // A locale that is no longer shipped must not pin the UI.
-      expect(AppState.initialLocale('fr'), AppState.systemLocale());
+    test('returns null when nothing is saved', () {
+      expect(AppState.storedLocale(null), isNull);
+      expect(AppState.storedLocale(''), isNull);
     });
 
-    test('falls back to the device language when nothing is stored', () {
-      expect(AppState.initialLocale(null), AppState.systemLocale());
+    test('returns null for a language that is no longer shipped', () {
+      // A stale value must not pin the UI; the app follows the device again.
+      expect(AppState.storedLocale('fr'), isNull);
+    });
+
+    test('ignores case in the stored value', () {
+      expect(AppState.storedLocale('PL'), const Locale('pl'));
     });
   });
 

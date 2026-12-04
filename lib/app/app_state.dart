@@ -16,7 +16,7 @@ class AppConstants {
 
   static const appVersion = '0.10.1';
   static const packageId = 'pl.verbamix.app';
-  static const sourceUrl = 'https://github.com/verbamix/verbamix';
+  static const sourceUrl = 'https://github.com/TataMuminka/VerbaMix';
 }
 
 class AppState extends ChangeNotifier with WidgetsBindingObserver {

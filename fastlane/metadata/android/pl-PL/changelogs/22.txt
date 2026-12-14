@@ -1,0 +1,1 @@
+Pierwsze wydanie podpisane kluczem projektu zamiast klucza debugowego Androida, dzięki czemu kolejne wersje instalują się jako aktualizacja. Bez zmian w działaniu aplikacji.

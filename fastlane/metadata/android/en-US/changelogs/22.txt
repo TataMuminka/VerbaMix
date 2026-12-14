@@ -1,0 +1,1 @@
+First release signed with the project key instead of the Android debug key, so this APK can be updated in place by later versions. No app changes.

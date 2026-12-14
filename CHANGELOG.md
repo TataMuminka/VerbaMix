@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 — development release
+
+- Releases are now signed with the project key instead of the Android debug
+  key, so later versions install as an update over this one. The behaviour of
+  the app is unchanged.
+
 ## 0.10.3 — development release
 
 - `tools/release_apk.sh` verifies the artifact before publishing: it refuses an

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.0 — development release
+
+- Copied passwords are marked as sensitive, so Android 13 and newer hide the
+  clipboard preview instead of showing the password.
+- The clipboard entry is removed automatically about a minute after copying.
+  If something else was copied in the meantime, that content is left alone.
+- The window uses `FLAG_SECURE`: generated passwords no longer appear in the
+  recents thumbnail, screenshots or screen recordings.
+- The passphrase field disables suggestions, autocorrection and per-user input
+  learning, so the keyboard does not remember typed passwords.
+- `PRIVACY.md` describes all four behaviours.
+
 ## 0.11.0 — development release
 
 - Releases are now signed with the project key instead of the Android debug

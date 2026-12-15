@@ -11,7 +11,7 @@ visual identity of any existing password generator.
 
 ## Status
 
-Early development (`0.11.x`). The core generator, the three main tabs, the
+Early development (`0.12.x`). The core generator, the three main tabs, the
 manual passphrase editor, the theme system, Polish/English UI, and the
 F-Droid-oriented project skeleton are in place.
 

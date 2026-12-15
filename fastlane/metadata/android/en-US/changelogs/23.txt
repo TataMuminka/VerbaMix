@@ -1,0 +1,1 @@
+Passwords copied to the clipboard are marked sensitive, so Android 13+ hides their preview, and they disappear from the clipboard after about a minute. The app window is now protected against screenshots, screen recording and recents thumbnails, and the passphrase field no longer lets the keyboard suggest or remember what you type.

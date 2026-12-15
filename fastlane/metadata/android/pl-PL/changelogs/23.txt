@@ -1,0 +1,1 @@
+Skopiowane hasła są oznaczane jako wrażliwe, więc Android 13+ nie pokazuje ich podglądu, a po około minucie znikają ze schowka. Okno aplikacji jest chronione przed zrzutami ekranu, nagrywaniem i miniaturą w „Ostatnich”, a pole własnego hasła nie pozwala klawiaturze podpowiadać ani zapamiętywać wpisywanego tekstu.

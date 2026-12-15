@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/app_state.dart';
+import '../../shared/utils/password_clipboard.dart';
 import '../../shared/utils/password_generator.dart';
 import '../../shared/widgets/common.dart';
 
@@ -57,7 +58,7 @@ class _CharacterPasswordScreenState extends State<CharacterPasswordScreen> {
 
   Future<void> _copy() async {
     if (_password.isEmpty) return;
-    await Clipboard.setData(ClipboardData(text: _password));
+    await PasswordClipboard.copy(_password);
     HapticFeedback.lightImpact();
     _showMessage('copied'.tr());
   }

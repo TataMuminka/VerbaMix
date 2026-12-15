@@ -5,8 +5,10 @@ import 'package:flutter/services.dart';
 import '../../app/app_state.dart';
 import '../../data/word_dictionary.dart';
 import '../../shared/utils/manual_password.dart';
+import '../../shared/utils/password_clipboard.dart';
 import '../../shared/widgets/common.dart';
 import '../../shared/widgets/low_entropy_warning.dart';
+import 'manual_password_field.dart';
 
 class ManualWordPasswordScreen extends StatefulWidget {
   const ManualWordPasswordScreen({super.key});
@@ -69,7 +71,7 @@ class _ManualWordPasswordScreenState extends State<ManualWordPasswordScreen> {
 
   Future<void> _copy() async {
     if (_text.isEmpty) return;
-    await Clipboard.setData(ClipboardData(text: _text));
+    await PasswordClipboard.copy(_text);
     HapticFeedback.lightImpact();
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -100,25 +102,14 @@ class _ManualWordPasswordScreenState extends State<ManualWordPasswordScreen> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
                 AppCard(
-                  child: TextField(
+                  child: ManualPasswordField(
                     controller: _controller,
                     onChanged: (value) => setState(() => _text = value),
-                    minLines: 2,
-                    maxLines: 5,
-                    keyboardType: TextInputType.multiline,
-                    textCapitalization: TextCapitalization.none,
-                    decoration: InputDecoration(
-                      labelText: 'manual_builder_input_label'.tr(),
-                      hintText: 'manual_builder_input_hint'.tr(),
-                      alignLabelWithHint: true,
-                      suffixIcon: _text.isEmpty
-                          ? null
-                          : IconButton(
-                              tooltip: 'manual_builder_clear'.tr(),
-                              onPressed: _clear,
-                              icon: const Icon(Icons.close),
-                            ),
-                    ),
+                    onClear: _clear,
+                    label: 'manual_builder_input_label'.tr(),
+                    hint: 'manual_builder_input_hint'.tr(),
+                    clearTooltip: 'manual_builder_clear'.tr(),
+                    isEmpty: _text.isEmpty,
                   ),
                 ),
                 Align(

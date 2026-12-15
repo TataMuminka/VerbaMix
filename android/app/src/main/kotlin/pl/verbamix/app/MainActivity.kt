@@ -1,12 +1,34 @@
 package pl.verbamix.app
 
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.PersistableBundle
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val channelName = "pl.verbamix.app/native_bridge"
+    private val clipboardClearDelay = 60_000L
+    private val handler = Handler(Looper.getMainLooper())
+    private var pendingClipboardClear: Runnable? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Keeps the generated password out of the recents thumbnail and blocks
+        // screenshots and screen recording.
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_SECURE,
+            WindowManager.LayoutParams.FLAG_SECURE,
+        )
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -24,9 +46,59 @@ class MainActivity : FlutterActivity() {
                             }
                         }
                     }
+                    "copySensitive" -> {
+                        val text = call.argument<String>("text")
+                        if (text.isNullOrEmpty()) {
+                            result.error("invalid_text", "Nothing to copy", null)
+                        } else {
+                            copySensitive(text)
+                            result.success(null)
+                        }
+                    }
+                    "clearClipboard" -> {
+                        clearClipboard()
+                        result.success(null)
+                    }
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun clipboard(): ClipboardManager? =
+        getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+
+    /// Marks the clip as sensitive so Android 13+ hides its preview, and wipes
+    /// it after a minute unless the user copied something else meanwhile.
+    private fun copySensitive(text: String) {
+        val manager = clipboard()
+        val clip = ClipData.newPlainText("VerbaMix password", text)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            clip.description.extras = PersistableBundle().apply {
+                putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+            }
+        }
+        manager?.setPrimaryClip(clip)
+
+        pendingClipboardClear?.let(handler::removeCallbacks)
+        val task = Runnable {
+            val current = manager?.primaryClip
+            val stillOurs =
+                current != null &&
+                    current.itemCount > 0 &&
+                    current.getItemAt(0).text?.toString() == text
+            if (stillOurs) clearClipboard()
+        }
+        pendingClipboardClear = task
+        handler.postDelayed(task, clipboardClearDelay)
+    }
+
+    private fun clearClipboard() {
+        val manager = clipboard() ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            manager.clearPrimaryClip()
+        } else {
+            manager.setPrimaryClip(ClipData.newPlainText("", ""))
+        }
     }
 
     private val toneIds = intArrayOf(

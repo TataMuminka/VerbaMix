@@ -11,7 +11,7 @@
   "settings_title": "Settings",
   "generate": "Generate",
   "copy": "Copy",
-  "copied": "Copied to clipboard",
+  "copied": "Copied. The clipboard clears in a minute",
   "password": "Password",
   "entropy": "Entropy",
   "bits": "bits",

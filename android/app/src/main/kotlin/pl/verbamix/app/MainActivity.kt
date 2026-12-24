@@ -68,7 +68,8 @@ class MainActivity : FlutterActivity() {
         getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
 
     /// Marks the clip as sensitive so Android 13+ hides its preview, and wipes
-    /// it after a minute unless the user copied something else meanwhile.
+    /// it after a minute. When the app can read the clipboard and sees other
+    /// content there, that content is left alone.
     private fun copySensitive(text: String) {
         val manager = clipboard()
         val clip = ClipData.newPlainText("VerbaMix password", text)
@@ -81,11 +82,15 @@ class MainActivity : FlutterActivity() {
 
         pendingClipboardClear?.let(handler::removeCallbacks)
         val task = Runnable {
+            // On Android 10+ a background app cannot read the clipboard:
+            // getPrimaryClip() returns null while the password is still there.
+            // An unreadable clipboard therefore counts as ours and is cleared;
+            // only content we can actually see is different is left alone.
             val current = manager?.primaryClip
             val stillOurs =
-                current != null &&
-                    current.itemCount > 0 &&
-                    current.getItemAt(0).text?.toString() == text
+                current == null ||
+                    (current.itemCount > 0 &&
+                        current.getItemAt(0).text?.toString() == text)
             if (stillOurs) clearClipboard()
         }
         pendingClipboardClear = task

@@ -11,9 +11,11 @@ VerbaMix / Mikser Słów is an offline password generator.
 - Generated passwords exist only in the app's memory and in the system
   clipboard when the user explicitly taps “Copy”.
 - The clipboard entry is marked sensitive, so Android 13 and newer hide its
-  preview, and it is removed automatically about a minute after copying. If
-  you copy something else in the meantime, your new clipboard content is left
-  alone.
+  preview, and it is removed automatically about a minute after copying.
+  Android does not let a background app read the clipboard, so when the
+  minute passes while VerbaMix is in the background the clipboard is cleared
+  without checking what it holds: content copied in another app in the
+  meantime can be cleared as well.
 - The generated password is kept out of the recents thumbnail, screenshots and
   screen recordings; the system window uses `FLAG_SECURE`.
 - The passphrase field disables keyboard suggestions, autocorrection and
@@ -38,9 +40,11 @@ VerbaMix / Mikser Słów to offline'owy generator haseł.
 - Wygenerowane hasła istnieją tylko w pamięci aplikacji oraz w schowku systemowym,
   gdy użytkownik świadomie naciśnie „Kopiuj”.
 - Wpis w schowku jest oznaczony jako wrażliwy, więc Android 13 i nowszy nie
-  pokazuje jego podglądu, a po około minucie jest usuwany automatycznie. Jeśli
-  w międzyczasie skopiujesz coś innego, nowa zawartość schowka zostaje
-  nietknięta.
+  pokazuje jego podglądu, a po około minucie jest usuwany automatycznie.
+  Android nie pozwala aplikacji w tle odczytać schowka, więc gdy minuta mija,
+  a VerbaMix jest w tle, schowek jest czyszczony bez sprawdzania jego
+  zawartości: zawartość skopiowana w międzyczasie w innej aplikacji też może
+  zostać usunięta.
 - Wygenerowane hasło nie trafia do miniatury w „Ostatnich”, zrzutów ekranu ani
   nagrań ekranu — okno systemowe używa `FLAG_SECURE`.
 - Pole własnego hasła ma wyłączone podpowiedzi klawiatury, autokorektę i uczenie

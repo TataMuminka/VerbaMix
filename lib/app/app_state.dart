@@ -14,7 +14,7 @@ import 'theme.dart';
 class AppConstants {
   AppConstants._();
 
-  static const appVersion = '0.12.0';
+  static const appVersion = '0.12.1';
   static const packageId = 'pl.verbamix.app';
   static const sourceUrl = 'https://github.com/TataMuminka/VerbaMix';
 }

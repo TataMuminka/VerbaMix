@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.1 — development release
+
+- Fixed: the password stayed in the clipboard after the promised minute when
+  the app was in the background. Android 10+ refuses clipboard reads from
+  background apps, so the cleanup read `null`, concluded the clip was not
+  ours and skipped the wipe. An unreadable clipboard now counts as ours and is
+  cleared; only content visibly different is left alone.
+
 ## 0.12.0 — development release
 
 - Copied passwords are marked as sensitive, so Android 13 and newer hide the

@@ -1,0 +1,1 @@
+Poprawka: skopiowane hasło nie znikało ze schowka, gdy aplikacja była w tle. Android blokuje odczyt schowka aplikacjom w tle, więc czyszczenie nie mogło potwierdzić, że wpis nadal należy do nas, i go pomijało. Teraz schowek jest czyszczony po minucie niezależnie od tego.

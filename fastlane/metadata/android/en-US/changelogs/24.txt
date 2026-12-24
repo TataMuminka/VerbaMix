@@ -1,0 +1,1 @@
+Fixed: the copied password was not removed from the clipboard when the app was in the background. Android blocks reading the clipboard from background apps, so the cleanup could not confirm the entry was still ours and skipped it. The clipboard is now cleared after a minute regardless.
